@@ -192,7 +192,7 @@ function Dashboard() {
               <span className="quick-stat-label">SDE Sheet Total</span>
             </Link>
             <Link to="/sdesheet" className="quick-stat stat-link">
-              <span className="quick-stat-value">5%</span>
+              <span className="quick-stat-value">{sdeProgressPercentage}%</span>
               <span className="quick-stat-label">SDE Progress</span>
             </Link>
             <Link to="/sdesheet" className="quick-stat stat-link">

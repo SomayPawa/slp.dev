@@ -98,7 +98,6 @@ body::before {
     rgba(99, 102, 241, 0.03) 0%,
     transparent 70%
   );
-  animation: rotate 30s linear infinite;
   pointer-events: none;
   z-index: 0;
 }
@@ -265,4 +264,16 @@ pre {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
