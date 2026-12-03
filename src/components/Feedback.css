@@ -6,8 +6,8 @@
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 0.75rem;
-  background: rgba(99, 102, 241, 0.12);
-  border: 1.5px solid rgba(99, 102, 241, 0.3);
+  background: rgba(var(--a-rgb), 0.12);
+  border: 1.5px solid rgba(var(--a-rgb), 0.3);
   color: #818cf8;
   cursor: pointer;
   font-size: 1rem;
@@ -16,11 +16,11 @@
 }
 
 .feedback-btn:hover {
-  background: rgba(99, 102, 241, 0.22);
-  border-color: rgba(99, 102, 241, 0.6);
+  background: rgba(var(--a-rgb), 0.22);
+  border-color: rgba(var(--a-rgb), 0.6);
   color: #a5b4fc;
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 16px rgba(var(--a-rgb), 0.3);
 }
 
 .feedback-btn:active {
@@ -81,7 +81,7 @@
 /* ─── Decorative Top Gradient Bar ──────────────────────────────── */
 .fb-modal-topbar {
   height: 4px;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa);
+  background: linear-gradient(90deg, var(--a1), var(--a2), #a78bfa);
 }
 
 /* ─── Header ────────────────────────────────────────────────────── */
@@ -106,10 +106,10 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 0.875rem;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, var(--a1), var(--a2));
   color: #fff;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+  box-shadow: 0 4px 14px rgba(var(--a-rgb), 0.45);
 }
 
 .fb-title {
@@ -241,9 +241,9 @@
 
 .fb-field input:focus,
 .fb-field textarea:focus {
-  background: rgba(99, 102, 241, 0.08);
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  background: rgba(var(--a-rgb), 0.08);
+  border-color: var(--a1);
+  box-shadow: 0 0 0 3px rgba(var(--a-rgb), 0.15);
 }
 
 .fb-field input:disabled,
@@ -290,14 +290,14 @@
   gap: 0.5rem;
   padding: 0.7rem 1.5rem;
   border-radius: 0.75rem;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, var(--a1), var(--a2));
   border: none;
   color: #fff;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 4px 14px rgba(var(--a-rgb), 0.4);
   position: relative;
   overflow: hidden;
 }
@@ -313,7 +313,7 @@
 
 .fb-submit:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 8px 22px rgba(var(--a-rgb), 0.5);
 }
 
 .fb-submit:hover:not(:disabled)::after {

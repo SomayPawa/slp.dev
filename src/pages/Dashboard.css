@@ -273,9 +273,9 @@
   padding: 4rem 3rem;
   border-radius: 2rem;
   background: linear-gradient(135deg, 
-    rgba(99, 102, 241, 0.15) 0%,
+    rgba(var(--a-rgb), 0.15) 0%,
     rgba(168, 85, 247, 0.08) 50%,
-    rgba(59, 130, 246, 0.05) 100%);
+    rgba(var(--a-rgb), 0.05) 100%);
   border: 2px solid rgba(0, 122, 204, 0.3);
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(0, 122, 204, 0.1), 
@@ -287,7 +287,7 @@
   background: linear-gradient(
     135deg,
     var(--bg-secondary) 0%,
-    rgba(99, 102, 241, 0.08) 50%,
+    rgba(var(--a-rgb), 0.08) 50%,
     var(--bg-tertiary) 100%
   );
   border: 2px solid var(--accent-primary);
@@ -317,7 +317,7 @@
 }
 
 .hero-badge.premium {
-  background: linear-gradient(135deg, rgba(0, 122, 204, 0.25), rgba(59, 130, 246, 0.15));
+  background: linear-gradient(135deg, rgba(0, 122, 204, 0.25), rgba(var(--a-rgb), 0.15));
   border: 1px solid var(--accent-primary);
   box-shadow: 0 0 20px rgba(0, 122, 204, 0.2);
 }
@@ -537,7 +537,7 @@
   align-items: center;
   gap: 0.5rem;
   background: linear-gradient(135deg, 
-    rgba(99, 102, 241, 0.2),
+    rgba(var(--a-rgb), 0.2),
     rgba(168, 85, 247, 0.1));
   padding: 0.6rem 1.2rem;
   border-radius: 50px;
@@ -545,7 +545,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 1rem;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(var(--a-rgb), 0.3);
   animation: fadeInDown 0.8s ease-out;
 }
 
@@ -630,8 +630,8 @@
   gap: 0.5rem;
   padding: 1.25rem 1.75rem;
   min-width: 150px;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.18);
+  background: rgba(var(--a-rgb), 0.06);
+  border: 1px solid rgba(var(--a-rgb), 0.18);
   border-radius: 1rem;
   transition:
     transform 0.25s ease,
@@ -646,7 +646,7 @@
 .quick-stat.stat-link:hover {
   transform: translateY(-4px);
   border-color: var(--accent-primary);
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(var(--a-rgb), 0.12);
 }
 
 .quick-stat-value {
@@ -688,7 +688,7 @@
 .stat-card {
   background: linear-gradient(135deg,
     var(--bg-secondary) 0%,
-    rgba(99, 102, 241, 0.08) 100%);
+    rgba(var(--a-rgb), 0.08) 100%);
   padding: 2.2rem;
   border-radius: 1.5rem;
   display: flex;
@@ -834,7 +834,7 @@
 .progress-section {
   background: linear-gradient(135deg,
     var(--bg-secondary) 0%,
-    rgba(99, 102, 241, 0.08) 100%);
+    rgba(var(--a-rgb), 0.08) 100%);
   padding: 3rem;
   border-radius: 1.5rem;
   margin-bottom: 3.5rem;
@@ -1009,12 +1009,12 @@
   border-radius: 4px;
   transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   cursor: pointer;
-  border: 1.5px solid rgba(99, 102, 241, 0.2);
+  border: 1.5px solid rgba(var(--a-rgb), 0.2);
   position: relative;
 }
 
 .heatmap-cell:hover {
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+  box-shadow: 0 0 15px rgba(var(--a-rgb), 0.6);
   z-index: 10;
   border-color: var(--accent-primary);
 }
@@ -1047,7 +1047,7 @@
   width: 14px;
   height: 14px;
   border-radius: 3px;
-  border: 1.5px solid rgba(99, 102, 241, 0.2);
+  border: 1.5px solid rgba(var(--a-rgb), 0.2);
   transition: transform 0.2s ease;
 }
 
@@ -1081,7 +1081,7 @@
   background: linear-gradient(
     135deg,
     rgba(0, 122, 204, 0.08),
-    rgba(99, 102, 241, 0.05)
+    rgba(var(--a-rgb), 0.05)
   );
   border-radius: 1.3rem;
   border: 2px solid rgba(0, 122, 204, 0.15);
@@ -1116,7 +1116,7 @@
   background: linear-gradient(
     135deg,
     rgba(0, 122, 204, 0.15),
-    rgba(99, 102, 241, 0.1)
+    rgba(var(--a-rgb), 0.1)
   );
   box-shadow: 0 15px 40px rgba(0, 122, 204, 0.2);
 }
@@ -1130,7 +1130,7 @@
 }
 
 .circular-progress-item:hover .circular-chart {
-  filter: drop-shadow(0 8px 20px rgba(99, 102, 241, 0.2));
+  filter: drop-shadow(0 8px 20px rgba(var(--a-rgb), 0.2));
 }
 
 .circle {
@@ -1232,7 +1232,7 @@
   transition: width 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 2px 10px rgba(var(--a-rgb), 0.3);
 }
 
 .strength-bar-fill::before {
@@ -1294,18 +1294,18 @@
   font-weight: 600;
   color: var(--accent-primary);
   font-size: 0.95rem;
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(var(--a-rgb), 0.1);
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
 }
 
 .progress-bar {
   height: 14px;
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(var(--a-rgb), 0.1);
   border-radius: 10px;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(var(--a-rgb), 0.2);
 }
 
 .progress-fill {
@@ -1358,7 +1358,7 @@
 .dashboard-card {
   background: linear-gradient(135deg,
     var(--bg-secondary) 0%,
-    rgba(99, 102, 241, 0.08) 100%);
+    rgba(var(--a-rgb), 0.08) 100%);
   padding: 3rem;
   border-radius: 1.5rem;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
@@ -1449,7 +1449,7 @@
 .solution-card {
   background: linear-gradient(135deg, 
     rgba(0, 122, 204, 0.1) 0%,
-    rgba(99, 102, 241, 0.06) 100%);
+    rgba(var(--a-rgb), 0.06) 100%);
   padding: 1.5rem;
   border-radius: 1.1rem;
   text-decoration: none;
@@ -1488,7 +1488,7 @@
   box-shadow: 0 18px 45px rgba(0, 122, 204, 0.25);
   background: linear-gradient(135deg, 
     rgba(0, 122, 204, 0.15) 0%,
-    rgba(99, 102, 241, 0.1) 100%);
+    rgba(var(--a-rgb), 0.1) 100%);
 }
 
 .solution-header {
@@ -1641,7 +1641,7 @@
 }
 
 .solution-card:hover .topic-tag {
-  background: linear-gradient(135deg, rgba(0, 122, 204, 0.2), rgba(99, 102, 241, 0.15));
+  background: linear-gradient(135deg, rgba(0, 122, 204, 0.2), rgba(var(--a-rgb), 0.15));
   border-color: var(--accent-primary);
   color: var(--accent-primary);
 }
@@ -1730,7 +1730,7 @@
 }
 
 .topic-count {
-  background: linear-gradient(135deg, rgba(0, 122, 204, 0.12), rgba(99, 102, 241, 0.12));
+  background: linear-gradient(135deg, rgba(0, 122, 204, 0.12), rgba(var(--a-rgb), 0.12));
   padding: 0.4rem 0.95rem;
   border-radius: 0.6rem;
   border: 1px solid rgba(0, 122, 204, 0.3);
@@ -1742,7 +1742,7 @@
 }
 
 .topic-item:hover .topic-count {
-  background: linear-gradient(135deg, rgba(0, 122, 204, 0.2), rgba(99, 102, 241, 0.2));
+  background: linear-gradient(135deg, rgba(0, 122, 204, 0.2), rgba(var(--a-rgb), 0.2));
   border-color: var(--accent-primary);
 }
 
@@ -1817,7 +1817,7 @@
 
 .activity-item {
   background: linear-gradient(135deg,
-    rgba(99, 102, 241, 0.1) 0%,
+    rgba(var(--a-rgb), 0.1) 0%,
     rgba(168, 85, 247, 0.05) 100%);
   padding: 2rem;
   border-radius: 1.2rem;
@@ -1826,7 +1826,7 @@
   gap: 1.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  border: 2px solid rgba(99, 102, 241, 0.2);
+  border: 2px solid rgba(var(--a-rgb), 0.2);
   position: relative;
   overflow: hidden;
 }
@@ -1838,7 +1838,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--a-rgb), 0.25) 0%, transparent 70%);
   transform: scale(0);
   transition: transform 0.5s ease;
   z-index: 0;
@@ -1850,8 +1850,8 @@
 
 .activity-item:hover {
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 20px 40px rgba(var(--a-rgb), 0.15);
+  border-color: rgba(var(--a-rgb), 0.4);
 }
 
 .activity-item::after {
@@ -1872,7 +1872,7 @@
 
 .activity-item:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--shadow-xl), 0 10px 40px rgba(99, 102, 241, 0.2);
+  box-shadow: var(--shadow-xl), 0 10px 40px rgba(var(--a-rgb), 0.2);
   border-color: var(--accent-primary);
 }
 
@@ -1897,7 +1897,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--a-rgb), 0.15) 0%, transparent 70%);
   transform: scale(0);
   transition: transform 0.5s ease;
 }
@@ -1924,7 +1924,7 @@
 
 .activity-item:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--shadow-xl), 0 10px 40px rgba(99, 102, 241, 0.2);
+  box-shadow: var(--shadow-xl), 0 10px 40px rgba(var(--a-rgb), 0.2);
   border-color: var(--accent-primary);
 }
 
@@ -1934,12 +1934,12 @@
   transition: all 0.4s ease;
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
+  filter: drop-shadow(0 2px 8px rgba(var(--a-rgb), 0.3));
 }
 
 .activity-item:hover .activity-icon {
   transform: scale(1.2) rotate(10deg);
-  filter: drop-shadow(0 4px 15px rgba(99, 102, 241, 0.6));
+  filter: drop-shadow(0 4px 15px rgba(var(--a-rgb), 0.6));
 }
 
 .activity-content {

@@ -6,6 +6,7 @@ import {
   FiBookOpen,
   FiCalendar,
   FiCode,
+  FiDroplet,
   FiMoon,
   FiSun,
   FiTrendingUp,
@@ -13,10 +14,13 @@ import {
 import { Link, useLocation } from "react-router-dom";
 
 import Feedback from "./Feedback";
-import React from "react";
+import React, { useState } from "react";
+import { ACCENTS, applyAccent, getAccent } from "../accent";
 
 function Header({ theme, toggleTheme }) {
   const location = useLocation();
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [accent, setAccent] = useState(getAccent);
 
   const navItems = [
     { path: "/", label: "Dashboard", icon: <FiTrendingUp /> },
@@ -50,6 +54,35 @@ function Header({ theme, toggleTheme }) {
 
         <div className="header-actions">
           <Feedback />
+          <div className="accent-picker">
+            <button
+              className="theme-toggle"
+              onClick={() => setPickerOpen((v) => !v)}
+              aria-label="Choose accent colour"
+              aria-expanded={pickerOpen}
+            >
+              <FiDroplet />
+            </button>
+            {pickerOpen && (
+              <div className="accent-menu">
+                {Object.entries(ACCENTS).map(([name, a]) => (
+                  <button
+                    key={name}
+                    className={`accent-swatch ${accent === name ? "active" : ""}`}
+                    style={{ background: a.a1 }}
+                    aria-label={name}
+                    aria-pressed={accent === name}
+                    title={name}
+                    onClick={() => {
+                      applyAccent(name);
+                      setAccent(name);
+                      setPickerOpen(false);
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
           <button
             className="theme-toggle"
             onClick={toggleTheme}

@@ -95,6 +95,12 @@
   color: var(--text-secondary);
 }
 
+.sde-solved {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
 .sde-legend {
   display: flex;
   flex-wrap: wrap;
@@ -136,6 +142,11 @@
 
 /* ---------- Filters ---------- */
 .filters-section {
+  position: sticky;
+  top: 64px; /* sits under the site header */
+  z-index: 5;
+  padding: 10px 0;
+  background: var(--bg-primary);
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -166,6 +177,56 @@
   color: var(--text-primary);
   font: inherit;
   font-size: 0.95rem;
+}
+
+.expand-all {
+  height: 42px;
+  white-space: nowrap;
+}
+
+.sde-reset {
+  margin-left: 10px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: underline;
+  color: var(--text-secondary);
+}
+
+.topic-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.topic-summary {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  max-width: 60ch;
+  color: var(--text-secondary);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.back-to-top:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .search-input {
@@ -268,6 +329,9 @@
 }
 
 .problem-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   border-left: 3px solid var(--lvl);
   margin-bottom: 6px;
   border-radius: 0 8px 8px 0;
@@ -279,13 +343,48 @@
   box-shadow: 0 0 0 1px var(--rule);
 }
 
-.problem-header {
+.solved-check {
+  flex: none;
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto 20px;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 15px 0 0 12px;
+  padding: 0;
+  border: 1.5px solid var(--text-secondary);
+  border-radius: 6px;
+  background: transparent;
+  color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.solved-check:hover {
+  border-color: var(--accent-primary);
+}
+
+.problem-card.solved .solved-check {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #fff;
+}
+
+.problem-card.solved .problem-title {
+  color: var(--text-secondary);
+}
+
+.problem-card .problem-details {
+  flex: 1 0 100%;
+}
+
+.problem-header {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto 20px;
   align-items: center;
   gap: 14px;
   width: 100%;
-  padding: 14px 16px 14px 14px;
+  padding: 14px 16px 14px 10px;
   border: 0;
   background: none;
   text-align: left;

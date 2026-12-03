@@ -1,19 +1,31 @@
 import "./SDESheet.css";
 
 import {
+  FiCheck,
   FiChevronDown,
   FiCode,
   FiExternalLink,
   FiSearch,
+  FiArrowUp,
   FiX,
 } from "react-icons/fi";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
+import { useSearchParams } from "react-router-dom";
 import sdesheet from "../data/sdesheet";
 
 const LEVELS = ["Easy", "Medium", "Hard"];
 const COMPANY_PREVIEW = 8;
 const COMPANY_OPTIONS = 12;
+const SOLVED_KEY = "sdesheet-solved";
+
+const loadSolved = () => {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY)) || []);
+  } catch {
+    return new Set();
+  }
+};
 
 const countBy = (problems) =>
   LEVELS.reduce(
@@ -46,11 +58,60 @@ function MixBar({ counts, total }) {
 function SDESheet() {
   const [expandedProblem, setExpandedProblem] = useState(null);
   const [showAllCompanies, setShowAllCompanies] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("All");
-  const [selectedCompany, setSelectedCompany] = useState("All");
-  const [expandedTopics, setExpandedTopics] = useState({});
+  // Filters live in the URL (?q=&level=&company=) so views can be shared
+  const [params, setParams] = useSearchParams();
+  const searchTerm = params.get("q") || "";
+  const selectedDifficulty = params.get("level") || "All";
+  const selectedCompany = params.get("company") || "All";
+  const setParam = (key) => (value) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        value && value !== "All" ? next.set(key, value) : next.delete(key);
+        return next;
+      },
+      { replace: true },
+    );
+  const setSearchTerm = setParam("q");
+  const setSelectedDifficulty = setParam("level");
+  const setSelectedCompany = setParam("company");
+  // First topic starts open so the page isn't a column of closed rows
+  const [expandedTopics, setExpandedTopics] = useState(() => ({
+    [sdesheet[0]?.topic]: true,
+  }));
+  const searchRef = useRef(null);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === "/" && tag !== "INPUT" && tag !== "SELECT") {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
   const [showAllOptions, setShowAllOptions] = useState(false);
+  const [solved, setSolved] = useState(loadSolved);
+
+  const toggleSolved = (id) =>
+    setSolved((prev) => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      try {
+        localStorage.setItem(SOLVED_KEY, JSON.stringify([...next]));
+      } catch {
+        // ponytail: progress just won't persist if storage is blocked
+      }
+      return next;
+    });
 
   const allCompanies = useMemo(() => {
     const companies = new Set();
@@ -101,8 +162,13 @@ function SDESheet() {
 
   const visible = filteredGroups.flatMap((g) => g.problems);
   const totals = countBy(visible);
+  const solvedCount = visible.filter((p) => solved.has(p.id)).length;
   const isFiltered =
     searchTerm || selectedDifficulty !== "All" || selectedCompany !== "All";
+
+  const allOpen =
+    filteredGroups.length > 0 &&
+    filteredGroups.every((g) => expandedTopics[g.topic]);
 
   const toggleExpand = (id) => {
     setShowAllCompanies(false);
@@ -139,6 +205,27 @@ function SDESheet() {
               {filteredGroups.length === 1 ? "topic" : "topics"}
             </span>
           </div>
+          <div className="sde-solved">
+            {solvedCount} of {visible.length} solved
+            {solved.size > 0 && (
+              <button
+                type="button"
+                className="sde-reset"
+                onClick={() => {
+                  if (window.confirm("Clear all solved marks?")) {
+                    setSolved(new Set());
+                    try {
+                      localStorage.removeItem(SOLVED_KEY);
+                    } catch {
+                      // storage blocked; nothing to clear
+                    }
+                  }
+                }}
+              >
+                Reset
+              </button>
+            )}
+          </div>
           {visible.length > 0 && <MixBar counts={totals} total={visible.length} />}
           <ul className="sde-legend">
             {LEVELS.map((l) => (
@@ -156,9 +243,10 @@ function SDESheet() {
         <div className="search-box">
           <FiSearch className="search-icon" />
           <input
+            ref={searchRef}
             type="text"
             className="search-input"
-            placeholder="Search by title, number or company"
+            placeholder="Search by title, number or company  (press / )"
             aria-label="Search problems"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -201,6 +289,20 @@ function SDESheet() {
             </option>
           )}
         </select>
+
+        <button
+          type="button"
+          className="btn btn-secondary expand-all"
+          onClick={() =>
+            setExpandedTopics(
+              allOpen
+                ? {}
+                : Object.fromEntries(filteredGroups.map((g) => [g.topic, true])),
+            )
+          }
+        >
+          {allOpen ? "Collapse all" : "Expand all"}
+        </button>
       </div>
 
       {/* Topics */}
@@ -225,11 +327,16 @@ function SDESheet() {
                 aria-expanded={open}
                 onClick={() => toggleTopic(group.topic)}
               >
-                <span className="topic-title">{group.topic}</span>
+                <span className="topic-label">
+                  <span className="topic-title">{group.topic}</span>
+                  {group.summary && (
+                    <span className="topic-summary">{group.summary}</span>
+                  )}
+                </span>
                 <MixBar counts={counts} total={group.problems.length} />
                 <span className="problem-count">
-                  {group.problems.length}{" "}
-                  {group.problems.length === 1 ? "problem" : "problems"}
+                  {group.problems.filter((p) => solved.has(p.id)).length}/
+                  {group.problems.length} solved
                 </span>
                 <FiChevronDown className="topic-chevron" />
               </button>
@@ -245,8 +352,18 @@ function SDESheet() {
                     return (
                       <li
                         key={p.id}
-                        className={`problem-card lvl-${p.difficulty.toLowerCase()} ${isOpen ? "expanded" : ""}`}
+                        className={`problem-card lvl-${p.difficulty.toLowerCase()} ${isOpen ? "expanded" : ""} ${solved.has(p.id) ? "solved" : ""}`}
                       >
+                        <button
+                          type="button"
+                          className="solved-check"
+                          role="checkbox"
+                          aria-checked={solved.has(p.id)}
+                          aria-label={`Mark ${p.title} as solved`}
+                          onClick={() => toggleSolved(p.id)}
+                        >
+                          <FiCheck />
+                        </button>
                         <button
                           type="button"
                           className="problem-header"
@@ -349,6 +466,16 @@ function SDESheet() {
           );
         })}
       </div>
+      {showTop && (
+        <button
+          type="button"
+          className="back-to-top"
+          aria-label="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <FiArrowUp />
+        </button>
+      )}
     </div>
   );
 }

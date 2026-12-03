@@ -4,6 +4,8 @@
 const sdesheet = [
   {
     topic: "Arrays",
+    summary:
+      "In-place tricks and one-pass scans: track a running value, swap or mark instead of allocating a copy.",
     problems: [
       {
         id: 101,
@@ -204,6 +206,8 @@ const sdesheet = [
   },
   {
     topic: "Array Part - 2",
+    summary:
+      "Reshaping and ordering arrays: transpose then reverse, sort then merge, and sort-then-compare for duplicates.",
     problems: [
       {
         id: 107,
@@ -420,6 +424,8 @@ const sdesheet = [
   },
   {
     topic: "Sliding Window and Two Pointer",
+    summary:
+      "Expand the right edge, shrink the left when the window breaks the rule. Count exactly-k with prefix sums and a HashMap.",
     problems: [
       {
         id: 201,
