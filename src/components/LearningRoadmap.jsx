@@ -1,221 +1,201 @@
 import "./LearningRoadmap.css";
 
 import {
-  FiArrowRight,
-  FiBookOpen,
   FiCheck,
-  FiCheckCircle,
   FiChevronDown,
-  FiChevronUp,
+  FiClock,
   FiCode,
-  FiLock,
+  FiBookOpen,
   FiMap,
-  FiPlus,
   FiX,
 } from "react-icons/fi";
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import roadmaps from "../data/roadmaps";
+import sdesheet from "../data/sdesheet";
+
+const sheetCount = (name) =>
+  sdesheet.find((t) => t.topic === name)?.problems.length ?? 0;
+
+const loadDone = () => {
+  try {
+    return JSON.parse(localStorage.getItem("completedTopics")) || {};
+  } catch {
+    return {};
+  }
+};
 
 function LearningRoadmap() {
   const [isOpen, setIsOpen] = useState(false);
-  const [expandedPath, setExpandedPath] = useState(null);
-  const [completedTopics, setCompletedTopics] = useState(() => {
-    const saved = localStorage.getItem("completedTopics");
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [openTopic, setOpenTopic] = useState(null);
+  const [done, setDone] = useState(loadDone);
 
-  const roadmaps = [];
-
-  const toggleTopicCompletion = (topicId) => {
-    const newCompleted = {
-      ...completedTopics,
-      [topicId]: !completedTopics[topicId],
-    };
-    setCompletedTopics(newCompleted);
-    localStorage.setItem("completedTopics", JSON.stringify(newCompleted));
-  };
-
-  const getProgressPercentage = (path) => {
-    const totalTopics = path.topics.length;
-    const completedCount = path.topics.filter(
-      (t) => completedTopics[t.id],
-    ).length;
-    return Math.round((completedCount / totalTopics) * 100);
-  };
-
-  const togglePathExpand = (pathId) => {
-    setExpandedPath(expandedPath === pathId ? null : pathId);
+  const toggleDone = (id) => {
+    const next = { ...done, [id]: !done[id] };
+    setDone(next);
+    try {
+      localStorage.setItem("completedTopics", JSON.stringify(next));
+    } catch {
+      /* private mode: progress just won't persist */
+    }
   };
 
   return (
     <>
-      {/* Floating Button */}
       <button
         className="learning-roadmap-btn"
         onClick={() => setIsOpen(true)}
+        aria-label="Open learning roadmap"
         title="Learning Roadmap"
       >
         <FiMap size={24} />
       </button>
 
-      {/* Modal */}
       {isOpen && (
         <div className="roadmap-overlay" onClick={() => setIsOpen(false)}>
-          <div className="roadmap-modal" onClick={(e) => e.stopPropagation()}>
-            {/* Header */}
+          <div
+            className="roadmap-modal"
+            role="dialog"
+            aria-label="Learning Roadmap"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="roadmap-header">
               <div className="roadmap-title">
-                <FiMap size={32} />
+                <span className="roadmap-title-icon">
+                  <FiMap size={26} />
+                </span>
                 <div>
                   <h2>Learning Roadmap</h2>
-                  <p>Choose your learning path and progress through topics</p>
+                  <p>Follow the steps in order. Tick a step when you finish it.</p>
                 </div>
               </div>
               <button
                 className="roadmap-close"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close"
               >
-                <FiX size={24} />
+                <FiX size={22} />
               </button>
             </div>
 
-            {/* Content */}
             <div className="roadmap-content">
               {roadmaps.map((path) => {
-                const isExpanded = expandedPath === path.id;
-                const progress = getProgressPercentage(path);
+                const doneCount = path.topics.filter((t) => done[t.id]).length;
+                const pct = Math.round((doneCount / path.topics.length) * 100);
 
                 return (
-                  <div key={path.id} className="roadmap-path-card">
-                    <button
-                      className="path-header"
-                      onClick={() => togglePathExpand(path.id)}
-                    >
-                      <div className="path-info">
+                  <section key={path.id}>
+                    <div className="path-summary">
+                      <div>
                         <h3>{path.name}</h3>
                         <p>{path.description}</p>
-                        <div className="path-meta">
-                          <span className="difficulty">{path.difficulty}</span>
-                          <span className="duration">⏱️ {path.duration}</span>
-                          <span className="topic-count">
-                            {path.topics.length} Topics
+                        <div className="path-chips">
+                          <span>{path.difficulty}</span>
+                          <span>
+                            <FiClock size={13} /> {path.duration}
                           </span>
+                          <span>{path.topics.length} steps</span>
                         </div>
                       </div>
                       <div className="path-progress">
                         <div className="progress-bar">
                           <div
                             className="progress-fill"
-                            style={{ width: `${progress}%` }}
+                            style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="progress-text">{progress}%</span>
-                        {isExpanded ? (
-                          <FiChevronUp size={20} />
-                        ) : (
-                          <FiChevronDown size={20} />
-                        )}
+                        <span>
+                          {doneCount}/{path.topics.length} done · {pct}%
+                        </span>
                       </div>
-                    </button>
+                    </div>
 
-                    {/* Topics */}
-                    {isExpanded && (
-                      <div className="topics-container">
-                        {path.topics.map((topic, index) => {
-                          const isCompleted = completedTopics[topic.id];
+                    <ol className="timeline">
+                      {path.topics.map((topic, i) => {
+                        const isDone = !!done[topic.id];
+                        const open = openTopic === topic.id;
+                        const count = sheetCount(topic.sheet);
 
-                          return (
-                            <div
-                              key={topic.id}
-                              className={`topic-card ${
-                                isCompleted ? "completed" : ""
-                              }`}
-                            >
-                              <div className="topic-header">
-                                <div className="step-number">
-                                  {isCompleted ? (
-                                    <FiCheckCircle size={24} />
-                                  ) : (
-                                    <span>{index + 1}</span>
-                                  )}
-                                </div>
-                                <div className="topic-title-section">
-                                  <h4>{topic.title}</h4>
+                        return (
+                          <li
+                            key={topic.id}
+                            className={`tl-item ${isDone ? "done" : ""} ${open ? "open" : ""}`}
+                          >
+                            <span className="tl-node">
+                              {isDone ? <FiCheck size={16} /> : i + 1}
+                            </span>
+                            <div className="tl-card">
+                              <button
+                                className="tl-head"
+                                aria-expanded={open}
+                                onClick={() =>
+                                  setOpenTopic(open ? null : topic.id)
+                                }
+                              >
+                                <div>
+                                  <h4>{topic.title.replace(/^\d+\.\s*/, "")}</h4>
                                   <p>{topic.description}</p>
                                 </div>
-                                <button
-                                  className={`topic-checkbox ${
-                                    isCompleted ? "checked" : ""
-                                  }`}
-                                  onClick={() =>
-                                    toggleTopicCompletion(topic.id)
-                                  }
-                                  title="Mark as completed"
+                                <span
+                                  className={`q-badge ${count ? "ready" : ""}`}
                                 >
-                                  <FiCheck size={20} />
-                                </button>
-                              </div>
+                                  {count ? `${count} questions` : "Questions soon"}
+                                </span>
+                                <FiChevronDown className="tl-chevron" />
+                              </button>
 
-                              <div className="topic-content">
-                                {topic.content.length > 0 && (
-                                  <div className="content-section">
-                                    <h5>
-                                      <FiCode size={16} /> What You'll Learn:
-                                    </h5>
-                                    <ul>
-                                      {topic.content.map((item, i) => (
-                                        <li key={i}>{item}</li>
-                                      ))}
-                                    </ul>
+                              {open && (
+                                <div className="tl-body">
+                                  <h5>
+                                    <FiCode size={15} /> What you'll learn
+                                  </h5>
+                                  <ul>
+                                    {topic.content.map((c) => (
+                                      <li key={c}>{c}</li>
+                                    ))}
+                                  </ul>
+
+                                  {topic.study && (
+                                    <>
+                                      <h5>
+                                        <FiBookOpen size={15} /> How to study
+                                      </h5>
+                                      <p>{topic.study}</p>
+                                    </>
+                                  )}
+
+                                  <div className="tl-foot">
+                                    {count ? (
+                                      <Link
+                                        to="/sdesheet"
+                                        className="tl-btn primary"
+                                        onClick={() => setIsOpen(false)}
+                                      >
+                                        Practice {count} questions
+                                      </Link>
+                                    ) : (
+                                      <span className="tl-soon">
+                                        🚧 Questions for this topic are coming
+                                        soon
+                                      </span>
+                                    )}
+                                    <button
+                                      className="tl-btn"
+                                      onClick={() => toggleDone(topic.id)}
+                                    >
+                                      {isDone ? "Mark as not done" : "Mark as done"}
+                                    </button>
                                   </div>
-                                )}
-
-                                {topic.resources.length > 0 && (
-                                  <div className="content-section">
-                                    <h5>
-                                      <FiBookOpen size={16} /> Resources:
-                                    </h5>
-                                    <div className="resources">
-                                      {topic.resources.map((resource, i) => (
-                                        <a
-                                          key={i}
-                                          href="/blogs"
-                                          className="resource-link"
-                                          title={resource}
-                                        >
-                                          📖 {resource}
-                                        </a>
-                                      ))}
-                                    </div>
-                                  </div>
-                                )}
-
-                                <div className="topic-footer">
-                                  <span className="problem-count">
-                                    {topic.problems === 0
-                                      ? "Coming Soon"
-                                      : `${topic.problems} Problems`}
-                                  </span>
-                                  <button
-                                    className="start-btn"
-                                    disabled={topic.problems === 0}
-                                  >
-                                    Start Learning <FiArrowRight size={16} />
-                                  </button>
                                 </div>
-                              </div>
+                              )}
                             </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </section>
                 );
               })}
-            </div>
-
-            {/* Footer */}
-            <div className="roadmap-footer">
-              <p>💡 Tip: Click topics to expand details and start learning!</p>
             </div>
           </div>
         </div>
